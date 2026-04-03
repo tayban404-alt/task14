@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My JS Project</title>
+</head>
+
+<body id="body" style="text-align:center; padding-top:50px;">
+
+<h1 id="heading">Welcome 👋</h1>
+<p id="text">Click button to interact</p>
+
+<button onclick="handleClick()">Change Theme</button>
+<button onclick="getName()">Enter Name</button>
+<button onclick="showCount()">Show Count</button>
+
+<script>
+
+// 🌍 GLOBAL STATE
+let count = 0;
+
+// ✅ FUNCTION DECLARATION
+function handleClick() {
+  count++;
+
+  if (count % 2 === 0) {
+    document.body.style.backgroundColor = "black";
+    document.body.style.color = "white";
+  } else {
+    document.body.style.backgroundColor = "white";
+    document.body.style.color = "black";
+  }
+}
+
+// ✅ ARROW FUNCTION
+const getName = () => {
+  let name = prompt("Apna naam likho:");
+
+  if (name === "") {
+    alert("Please naam likho 😅");
+  } else {
+    document.getElementById("heading").innerHTML =
+      "Assalam o Alaikum " + name + " 😊";
+  }
+};
+
+// ✅ LOCAL STATE
+function showCount() {
+  let message = "Aap ne " + count + " times click kiya 🔥";
+  alert(message);
+}
+
+// ✅ FUNCTION STATE (DOM CHANGE)
+function changeText() {
+  document.getElementById("text").innerHTML = "Text Changed!";
+}
+
+</script>
+
+</body>
+</html>
